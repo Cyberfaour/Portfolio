@@ -32,7 +32,7 @@
     let resizeFrame = 0;
     let previous = 0;
     let lastPaint = 0;
-    // The compact blueprint owns the entry construction when it is present.
+    // Start with established routes on the portfolio homepage.
     let elapsed = hero.querySelector('[data-hero-blueprint]') ? 4000 : 0;
 
     canvas.className = 'hero-signal-canvas';

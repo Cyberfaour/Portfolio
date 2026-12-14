@@ -104,4 +104,11 @@
   demo.querySelectorAll('[data-workflow-action], [data-workflow-trace]').forEach(button => { button.hidden = false; });
   demo.querySelectorAll('[data-workflow-static]').forEach(element => { element.hidden = true; });
   demo.setAttribute('data-enhanced', '');
+
+  // A direct link from the portfolio is a request to open the example.
+  function openSample() {
+    if (location.hash === '#' + demo.id) demo.open = true;
+  }
+  window.addEventListener('hashchange', openSample);
+  openSample();
 })();

@@ -1,4 +1,4 @@
-/* Optional explanation; the closed, static drawing is the default experience. */
+/* Optional explanation; draw the connections once on first opening. */
 (() => {
   'use strict';
   const blueprint = document.querySelector('[data-hero-blueprint]');
@@ -16,7 +16,6 @@
   let selected = 'field';
   let started = false;
   let building = false;
-  let observer = null;
 
   function updateState() {
     if (disclosure.open) {
@@ -24,22 +23,20 @@
       blueprint.dataset.activeLayer = selected;
     } else {
       delete blueprint.dataset.activeLayer;
-      if (building) {
-        if (hero.dataset.blueprintActive !== 'building') hero.dataset.blueprintActive = 'building';
-      } else if (hero.hasAttribute('data-blueprint-active')) delete hero.dataset.blueprintActive;
+      delete hero.dataset.blueprintActive;
     }
-    if (summary) summary.textContent = disclosure.open ? 'Close the connections' : 'Explore the connections';
+    if (summary) summary.textContent = disclosure.open ? 'Close diagram' : 'System diagram';
   }
 
   function settle() {
     building = false;
     blueprint.classList.remove('is-constructing');
     updateState();
-    if (started && observer) observer.disconnect();
   }
 
   function choose(layer) {
     if (!panels.some(panel => panel.dataset.blueprintPanel === layer)) return;
+    if (building) settle();
     selected = layer;
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.blueprintLayer === layer)));
     panels.forEach(panel => { panel.hidden = panel.dataset.blueprintPanel !== layer; });
@@ -49,7 +46,7 @@
   function construct() {
     if (started) return;
     started = true;
-    if (reduced.matches || forced.matches || disclosure.open || document.hidden ||
+    if (reduced.matches || forced.matches || document.hidden ||
         hero.dataset.motionPaused === 'true' || !window.CSS?.supports('animation-name', 'blueprint-construct')) return;
     building = true;
     updateState();
@@ -60,8 +57,10 @@
 
   buttons.forEach(button => button.addEventListener('click', () => choose(button.dataset.blueprintLayer)));
   disclosure.addEventListener('toggle', () => {
-    if (disclosure.open) settle();
-    else updateState();
+    if (disclosure.open) {
+      updateState();
+      construct();
+    } else settle();
   });
   blueprint.addEventListener('animationend', event => {
     if (event.animationName === 'blueprint-construct' && event.target.closest('.blueprint-routes')) settle();
@@ -80,12 +79,5 @@
   blueprint.setAttribute('data-blueprint-ready', '');
   controls.hidden = false;
   choose(selected);
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) construct();
-      else if (building) settle();
-      if (started && !building) observer.disconnect();
-    }, { threshold: .35 });
-    observer.observe(blueprint);
-  } else construct();
+  if (disclosure.open) construct();
 })();

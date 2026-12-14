@@ -6,14 +6,14 @@ Ali Faour’s engineering portfolio connects operational software, industrial in
 
 ## Visual identity
 
-The established identity is neutral black, sharp amber, expressive Space Grotesk typography, and fine technical detail. The hero pairs a large mixed-weight statement with an engineering console. The composition is spacious and deliberate; real field photographs and explanatory system maps give each project its own visual evidence.
+The established identity is neutral black, sharp amber, expressive Space Grotesk typography, and fine technical detail. The hero pairs a large mixed-weight statement with field photographs and an optional system diagram. Visitors control the photos and can follow each headline result to its case study.
 
 | Token | Dark | Light |
 | --- | --- | --- |
 | Canvas | `#060606` | `#f7f4ee` |
 | Surface | `#0b0b0b` | `#f2eee6` |
 | Main text | `#f5f5f5` | `#1a160f` |
-| Muted text | `#9a9a9a` | `#5c564b` |
+| Muted text | `#b1b1b1` | `#5c564b` |
 | Accent ink | `#e8893a` | `#a24d0c` |
 | Decorative amber | `#e8893a` | `#e8893a` |
 | Focus | `#e8893a` | `#a24d0c` |

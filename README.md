@@ -2,7 +2,7 @@
 
 A static portfolio for operational software, connected infrastructure, field delivery, and practical AI-assisted workflows.
 
-**Website:** [cyberfaour.github.io/Portfolio](https://cyberfaour.github.io/Portfolio/)
+**Website:** [faour.dev](https://faour.dev/)
 
 ## Pages
 
@@ -32,11 +32,12 @@ python3 scripts/check-site.py
 node --check assets/scripts/portfolio.js
 node --check assets/scripts/hero-motion.js
 node --check assets/scripts/hero-blueprint.js
+node --check assets/scripts/project-explorer.js
 node --check assets/scripts/workflow-demo.js
 node --check assets/scripts/redirect.js
 ```
 
-The Python check uses only the standard library. It verifies local destinations and fragments, retained anchors, HTML structure, required form fields, shared asset references, and legacy redirects. It makes no network requests and never submits the contact form.
+The Python check uses only the standard library. It verifies local destinations and fragments, retained anchors, HTML structure, required form fields, shared asset references, page previews, qualification wording, and legacy redirects. It makes no network requests and never submits the contact form.
 
 Before publishing visual or interaction changes, inspect desktop and narrow layouts in both themes. Check the mobile menu by keyboard, the skip link, visible focus, native required/email validation, reduced motion, and page content with JavaScript disabled. Exercise submission states with a stubbed network response; do not send test messages to the live endpoint as part of an automated check.
 
@@ -46,6 +47,7 @@ Before publishing visual or interaction changes, inspect desktop and narrow layo
 - `assets/styles/fonts.css` and `assets/fonts/`: local Space Grotesk, Inter, and JetBrains Mono, with license notices and provenance.
 - `assets/scripts/portfolio.js`: one theme controller, mobile-menu behavior, AUH clock, scroll progress, active sections, and progressively enhanced contact submission.
 - `assets/scripts/hero-motion.js`: decorative signal animation with pause/play, static reduced-motion treatment, theme adaptation, and rendering suspended outside the visible hero.
+- `assets/scripts/project-explorer.js` lets visitors switch field photos and trace a fictional Gridlock inspection. The first photo and all four records remain readable without JavaScript.
 - `assets/styles/hero-blueprint.css` and `assets/scripts/hero-blueprint.js`: compact illustrative engineering drawing, with optional explanations of field, infrastructure, integration, and ownership. Its explanations start closed.
 - `assets/styles/workflow-demo.css` and `assets/scripts/workflow-demo.js`: an optional, manually advanced AI workflow example inside the case study. All sample records are fictional; no documents are uploaded or services called.
 - `assets/scripts/redirect.js`: preserves fragments and query strings on older page URLs.

@@ -6,11 +6,12 @@ Uses only Python's standard library. It does not submit forms or contact service
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = 'https://' + (ROOT / 'CNAME').read_text(encoding='utf-8').strip() + '/'
 PAGES = ('index.html', 'Gridlock Case Study.html', 'Telemetry Case Study.html',
          'ADNOC Case Study.html', 'DoE LPG Case Study.html', 'AI Workflow Case Study.html')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
@@ -101,6 +102,15 @@ for name in PAGES:
     if doc is None:
         continue
     source = doc.path.read_text(encoding='utf-8')
+    url = ORIGIN if name == 'index.html' else ORIGIN + quote(name)
+    canonical = [a.get('href') for _, a in doc.select('link') if a.get('rel') == 'canonical']
+    meta = {a.get('property') or a.get('name'): a.get('content') for _, a in doc.select('meta')}
+    check(canonical == [url] and meta.get('og:url') == url, f'{name}: inconsistent public URL')
+    description = meta.get('description') or ''
+    check(description and '[...]' not in description and meta.get('og:description') == description,
+          f'{name}: incomplete or mismatched link preview text')
+    check(meta.get('og:image') == ORIGIN + 'og-image.png' and (ROOT / 'og-image.png').is_file(),
+          f'{name}: missing link preview image')
     check(not re.search(r'<(?:x-dc|helmet)\b|(?:support|theme)\.js', source, re.I),
           f'{name}: legacy rendering runtime still referenced')
     check(len(doc.select(attr='data-theme-toggle')) == 1, f'{name}: expected one theme control')
@@ -119,6 +129,11 @@ for name in PAGES:
             check('noopener' in anchor.get('rel', '').split(), f'{name}: new-tab link lacks noopener')
 
 home = parsed['index.html']
+for name in ('index.html', 'Ali_Faour_Resume.html', 'docs/results-ledger.md'):
+    source = (ROOT / name).read_text(encoding='utf-8')
+    for qualification in ('BSc in Computer Engineering', 'ISO/IEC 27001:2022 Lead Auditor training'):
+        check(qualification in source, f'{name}: expected {qualification}')
+
 forms = home.select('form')
 check(len(forms) == 1, 'Homepage: expected one contact form')
 if forms:

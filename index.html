@@ -3,21 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ali Faour — AIoT &amp; Digital Transformation Engineer</title>
-  <meta name="description" content="Industrial software, gas telemetry, and field automation by Ali Faour, a computer engineer based in Abu Dhabi. Explore Gridlock and engineering case studies.">
+  <title>Ali Faour — Industrial IoT &amp; Software Engineering</title>
+  <meta name="description" content="Ali Faour is a computer engineer in Abu Dhabi building industrial IoT systems, field reporting tools and Gridlock, his independent ERP project.">
   <meta name="theme-color" content="#060606">
-  <link rel="canonical" href="https://cyberfaour.github.io/Portfolio/">
+  <link rel="canonical" href="https://faour.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ali Faour — AIoT &amp; Digital Transformation Engineer">
-  <meta property="og:description" content="Industrial software, gas telemetry, and field automation by Ali Faour, a computer engineer based in Abu Dhabi. Explore Gridlock and engineering case studies.[...]
-  <meta property="og:url" content="https://cyberfaour.github.io/Portfolio/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:title" content="Ali Faour — Industrial IoT &amp; Software Engineering">
+  <meta property="og:description" content="Ali Faour is a computer engineer in Abu Dhabi building industrial IoT systems, field reporting tools and Gridlock, his independent ERP project.">
+  <meta property="og:url" content="https://faour.dev/">
+  <meta property="og:image" content="https://faour.dev/og-image.png">
+  <meta property="og:image:alt" content="Ali Faour — Industrial IoT and software engineering, Abu Dhabi">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles/fonts.css">
   <link rel="stylesheet" href="assets/styles/portfolio.css">
   <link rel="stylesheet" href="assets/styles/hero-blueprint.css">
   <script src="assets/scripts/portfolio.js" defer></script>
+  <script src="assets/scripts/project-explorer.js" defer></script>
   <script src="assets/scripts/hero-motion.js" defer></script>
   <script src="assets/scripts/hero-blueprint.js" defer></script>
 </head>
@@ -44,20 +47,38 @@
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div class="hero-copy">
+          <div class="console-location">Abu Dhabi, UAE <span aria-hidden="true">/</span> <time data-local-time hidden></time><span data-clock-fallback>UTC+04</span></div>
           <p class="eyebrow">AIoT &amp; Digital Transformation Engineer</p>
-          <h1 id="hero-heading"><span class="hero-line">Turning <em>chaos</em></span><span class="hero-line">into controlled,</span><span class="hero-line"><span class="marker">traceable systems.</span></span></h1>
-          <p class="lede">I’m Ali Faour, a computer engineer in Abu Dhabi. I lead industrial IoT and digital transformation work professionally, and independently own and develop Gridlock, an enterprise operations software platform begun in 2024.</p>
+          <h1 id="hero-heading"><span class="hero-line">I build <em>software</em> </span><span class="hero-line">for <span class="marker">field teams.</span></span></h1>
+          <p class="lede">I’m Ali Faour, a computer engineer in Abu Dhabi. At Royal Gas, I connect gas installations to monitoring and reporting tools. I also own and develop <a href="Gridlock%20Case%20Study.html">Gridlock</a>, an independent ERP project.</p>
           <div class="button-row">
             <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
-            <a class="button" href="Ali_Faour_Resume.html">View updated CV <span aria-hidden="true">↗</span></a>
+            <a class="button" href="Ali_Faour_Resume.html">View CV <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
           </div>
-          <p class="hero-note">From the first field reading to the final handover.</p>
         </div>
-        <aside class="system-console" aria-label="Engineering profile">
-          <div class="console-heading"><span>ENGINEERING PROFILE</span><span class="console-location">AUH <time data-local-time hidden></time><span data-clock-fallback>UTC+04</span></span></div>
-          <p class="console-title">Grounded in the field.<br><span>Connected by software.</span></p>
+
+        <aside class="system-console" aria-label="Field photographs and engineering diagram">
+          <div class="field-gallery" data-gallery>
+            <div aria-live="polite" aria-atomic="true">
+              <figure>
+                <img src="assets/lpg-tank.jpg" alt="An engineer recording site observations beside an LPG tank" width="1200" height="1600" fetchpriority="high">
+                <figcaption><span>01 / 02</span>Site inspection</figcaption>
+              </figure>
+              <figure hidden>
+                <img src="assets/site-gas-panel.jpg" alt="Configuring equipment on a laptop beside gas pipework and gauges" width="576" height="1024">
+                <figcaption><span>02 / 02</span>Commissioning</figcaption>
+              </figure>
+            </div>
+            <div class="gallery-controls" hidden>
+              <button type="button" aria-label="Previous field photo" data-direction="-1">←</button>
+              <button type="button" aria-label="Next field photo" data-direction="1">→</button>
+            </div>
+          </div>
           <div class="hero-blueprint" data-hero-blueprint>
-            <figure class="blueprint-figure">
+            <details class="blueprint-disclosure" data-blueprint-disclosure>
+              <summary><span data-blueprint-summary>System diagram</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 1v10M1 6h10"/></svg></summary>
+              <figure class="blueprint-figure">
               <svg class="blueprint-drawing" viewBox="0 0 360 110" role="img" aria-labelledby="blueprint-title blueprint-description">
                 <title id="blueprint-title">From the installation to the operational record</title>
                 <desc id="blueprint-description">An illustrative engineering drawing connects a tank and control cabinet through communications and server infrastructure to an operational record. The drawing represents engineering responsibilities, not a live installation.</desc>
@@ -94,10 +115,8 @@
                   <path d="M58 5v7M238 5v7M304 5v7"/>
                 </g>
               </svg>
-              <figcaption>Illustrative connections · field → infrastructure → operation</figcaption>
-            </figure>
-            <details class="blueprint-disclosure" data-blueprint-disclosure>
-              <summary><span data-blueprint-summary>Explore the connections</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 1v10M1 6h10"/></svg></summary>
+                <figcaption>Field → Infrastructure → Operational record</figcaption>
+              </figure>
               <div class="blueprint-explorer">
                 <div class="blueprint-controls" role="group" aria-label="Choose an engineering layer" data-blueprint-controls hidden>
                   <button type="button" data-blueprint-layer="field" aria-pressed="true" aria-controls="blueprint-field">Field</button>
@@ -130,39 +149,70 @@
               </div>
             </details>
           </div>
-          <dl class="profile-record">
-            <div><dt>BASE</dt><dd>Abu Dhabi, UAE</dd></div>
-            <div><dt>CURRENT ROLE</dt><dd>AIoT &amp; Digital Transformation<br><span>Royal Gas</span></dd></div>
-            <div><dt>INDEPENDENT PRODUCT</dt><dd><a href="Gridlock%20Case%20Study.html">Gridlock <span aria-hidden="true">↗</span></a><span>Personally owned · 2024–present</span></dd></div>
-          </dl>
-          <div class="console-footer"><span class="status-dot" aria-hidden="true"></span><span>Software × infrastructure × delivery</span></div>
+          <button class="motion-toggle" type="button" data-motion-toggle hidden aria-label="Pause hero animation" aria-pressed="true">
+            <svg viewBox="0 0 12 12" aria-hidden="true" fill="currentColor"><path class="motion-pause" d="M2 1h3v10H2zM7 1h3v10H7z"/><path class="motion-play" d="M2 1l9 5-9 5z"/></svg>
+            <span data-motion-label>Pause motion</span>
+          </button>
         </aside>
       </div>
-      <div class="container hero-foot"><span>ENGINEERING THE CONNECTIONS</span><button class="motion-toggle" type="button" data-motion-toggle hidden aria-label="Pause hero animation" aria-pressed="true"></button></div>
     </section>
 
-    <div class="capability-rail" aria-label="Core disciplines"><div class="container"><span><small>01</small> Operational software</span><span><small>02</small> Industrial IoT</span><span><small>03</small> Data-enabled delivery</span><span><small>04</small> Field execution</span></div></div>
+    <nav class="capability-rail" aria-label="Project highlights">
+      <div class="container">
+        <a href="Telemetry%20Case%20Study.html"><strong>290<span>+</span></strong><span>Tank telemetry devices<small>Abu Dhabi &amp; Dubai</small></span></a>
+        <a href="ADNOC%20Case%20Study.html#results"><strong>100<span>+</span></strong><span>Gas control &amp; detection systems<small>ADNOC program</small></span></a>
+        <a href="AI%20Workflow%20Case%20Study.html#throughput"><strong>109</strong><span>Contract drafts<small>RELAAM workflow</small></span></a>
+      </div>
+    </nav>
 
     <section class="section" id="projects" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-heading">
           <p class="section-label">01 / Selected work</p>
-          <h2 id="work-heading">Real constraints.<br><span class="muted">Engineered responses.</span></h2>
-          <p>Software platforms, connected infrastructure, and the delivery processes that bring them together.</p>
+          <h2 id="work-heading">What I’ve built.</h2>
         </div>
         <div class="work-grid">
           <article class="project project-featured">
             <div class="project-body">
               <span class="project-kicker">01 / Independent software product · 2024–present</span>
               <h3>Gridlock</h3>
-              <p>My independently owned 36-module ERP and operations platform, developed since 2024 outside of my employment at Royal Gas. I lead its product vision, modular architecture, engineering decisions, and AI-assisted development as it moves toward pilot readiness.</p>
+              <p class="product-role">Creator &amp; Lead Architect</p>
+              <p>I’m building Gridlock so a technician can open a work order and see the asset’s service history, who approved the work and where to find the inspection report.</p>
+              <p>I own Gridlock independently of my work at Royal Gas. Its 36 modules are in development as I prepare for a pilot.</p>
               <ul class="tag-list" aria-label="Gridlock technologies"><li class="tag">.NET 10</li><li class="tag">Blazor</li><li class="tag">MySQL 8</li></ul>
               <a class="text-link" href="Gridlock%20Case%20Study.html">Explore Gridlock <span aria-hidden="true">→</span></a>
             </div>
-            <div class="project-media project-media-diagram" aria-label="Illustrative map of connected Gridlock records">
-              <div class="diagram-header"><span>GRIDLOCK / SYSTEM MAP</span><span>01</span></div>
-              <div class="record-map"><span><small>SHARED OPERATIONAL CONTEXT</small>Sites &amp; assets</span><span><small>WORK</small>Work orders</span><span><small>EVIDENCE</small>Documents</span><span><small>FINANCE</small>Commercials</span><span><small>REPORTING</small>Daily operations</span></div>
-              <span class="diagram-caption">Connected records · explanatory model</span>
+            <div class="project-media project-media-diagram" data-journey>
+              <div class="diagram-header"><span>GRIDLOCK / RECORD TRAIL</span><span>Fictional example</span></div>
+              <div class="record-trail" role="group" aria-label="Follow a sample inspection">
+                <button type="button" aria-pressed="true" aria-controls="trail-site" disabled>Site</button>
+                <button type="button" aria-pressed="false" aria-controls="trail-order" disabled>Work order</button>
+                <button type="button" aria-pressed="false" aria-controls="trail-report" disabled>Report</button>
+                <button type="button" aria-pressed="false" aria-controls="trail-review" disabled>Review</button>
+              </div>
+              <div class="record-example" aria-live="polite" aria-atomic="true">
+                <div id="trail-site">
+                  <small>01 / Site register</small>
+                  <h4>West Yard</h4>
+                  <p>Tank T-04 is due for inspection. Its site record links the tank to its service history and the next work order.</p>
+                </div>
+                <div id="trail-order">
+                  <small>02 / Work order · WO-17</small>
+                  <h4>Inspect tank T-04</h4>
+                  <p>The field team gets the inspection checklist with the asset and site already attached. The order stays open until the report is reviewed.</p>
+                </div>
+                <div id="trail-report">
+                  <small>03 / Inspection report · IR-17</small>
+                  <h4>One photo missing</h4>
+                  <p>The technician files the checklist under WO-17. A required photo is missing, so the reviewer can see exactly what needs a follow-up.</p>
+                </div>
+                <div id="trail-review">
+                  <small>04 / Decision history · WO-17</small>
+                  <h4>Returned for evidence</h4>
+                  <p>The reviewer requests the photo. The decision stays linked to the order, the report and tank T-04 at West Yard.</p>
+                </div>
+              </div>
+              <a class="diagram-caption" href="Gridlock%20Case%20Study.html#workflow">See how the records connect →</a>
             </div>
           </article>
           <article class="project">
@@ -170,7 +220,7 @@
             <div class="project-body">
               <span class="project-kicker">02 / Connected infrastructure</span>
               <h3>IoT &amp; telemetry infrastructure</h3>
-              <p>Device-to-platform architecture across gas monitoring, smart metering, and remote control. Communications and server requirements, manufacturer coordination, and integration decisions are shaped around operational constraints rather than ideal tooling.</p>
+              <p>I configured and deployed 290+ GSM tank monitors across Abu Dhabi and Dubai. I worked with field teams to check readings, reconcile records and train technicians.</p>
               <ul class="tag-list" aria-label="Telemetry disciplines"><li class="tag">Infrastructure design</li><li class="tag">Technical coordination</li><li class="tag">System integration</li></ul>
               <a class="text-link" href="Telemetry%20Case%20Study.html">Explore the infrastructure work <span aria-hidden="true">→</span></a>
             </div>
@@ -180,32 +230,28 @@
             <div class="project-body">
               <span class="project-kicker">03 / Field delivery · 2023–2025</span>
               <h3>DoE LPG enhancement</h3>
-              <p>Coordinating a multi-site program while building the structured Excel and Python workflow that turned field records into controlled documentation.</p>
+              <p>I built an Excel tracker and a Python generator so engineers could reuse checked site data in their reports and flag missing information before handover.</p>
               <ul class="tag-list" aria-label="DoE project disciplines"><li class="tag">Project coordination</li><li class="tag">Python</li><li class="tag">Documentation</li></ul>
               <a class="text-link" href="DoE%20LPG%20Case%20Study.html">See the field-to-document workflow <span aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
-        <div class="more-work">
-          <h3>More from the delivery work</h3>
-          <div class="grid-3">
-            <a class="link-card" href="ADNOC%20Case%20Study.html"><h3>ADNOC systems deployment</h3><p>Coordinating the delivery of 100+ gas control and detection systems around shared field resources.</p><span class="link-card-meta">Field delivery</span></a>
-            <a class="link-card" href="DoE%20LPG%20Case%20Study.html#pipeline"><h3>Documentation automation</h3><p>Controlled inputs, Python checks, template generation, and visible processing logs.</p><span class="link-card-meta">Process design</span></a>
-            <a class="link-card" href="ADNOC%20Case%20Study.html#pipeline"><h3>Field execution as a pipeline</h3><p>A scheduling approach that coordinates surveys, installation, testing, and sign-off.</p><span class="link-card-meta">Delivery planning</span></a>
-          </div>
-        </div>
       </div>
     </section>
 
     <section class="section" id="results" aria-labelledby="results-heading">
-      <div class="container">
-        <div class="section-heading"><p class="section-label">02 / Delivery record</p><h2 id="results-heading">A defined scope. A clear result.</h2></div>
-        <div class="metric-row">
-          <div><span class="metric-value">100+</span><span class="metric-label">Gas control and detection systems in the ADNOC deployment program.</span></div>
-          <div><span class="metric-value">6 → 2</span><span class="metric-label">Months: the program’s initial delivery plan compared with the team’s completed delivery.</span></div>
-          <div><span class="metric-value">200+</span><span class="metric-label">Technical reports generated through the program’s Python and PowerShell reporting workflow.</span></div>
+      <div class="container delivery">
+        <div>
+          <p class="section-label">02 / ADNOC field delivery</p>
+          <h2 id="results-heading">A six-month plan.<br><span class="muted">Delivered in two.</span></h2>
+          <p class="lede">Our team shared test equipment and inspection slots across sites. I scheduled crews around permit dates and helped automate reporting. Our tools generated more than 200 technical reports.</p>
+          <a class="text-link" href="ADNOC%20Case%20Study.html">How we scheduled the work <span aria-hidden="true">→</span></a>
         </div>
-        <p class="results-note">These figures describe the program documented in the <a href="ADNOC%20Case%20Study.html#results">ADNOC case study</a>. My contribution covered delivery coordination, execution planning, and reporting across a large installation program.</p>
+        <figure class="schedule">
+          <figcaption>ADNOC program <span>100+ gas control and detection systems</span></figcaption>
+          <div>Original plan <strong>6 months</strong></div>
+          <div>Team delivery <strong>2 months</strong></div>
+        </figure>
       </div>
     </section>
 
@@ -214,17 +260,19 @@
         <div class="ai-intro">
           <div>
             <p class="section-label">03 / AI in practice</p>
-            <h2 id="ai-heading">Less repetition.<br><span class="muted">More engineering.</span></h2>
-            <p class="lede">I use AI tools to turn scattered project documents into structured data, reusable templates, and reviewable outputs. The engineering stays in the decisions: what matters, what is missing, and what must be validated.</p>
-            <p class="ai-context">For the RELAAM building work, I used Codex to support document extraction, then cleaned and reconciled the results in Excel. The same data fed contract drafts, a master tracker, and a missing-document register.</p>
-            <a class="text-link" href="AI%20Workflow%20Case%20Study.html">Explore RELAAM &amp; my daily workflow <span aria-hidden="true">→</span></a>
+            <h2 id="ai-heading">From site records<br><span class="muted">to contract drafts.</span></h2>
+            <p class="lede">For RELAAM, I used Codex to extract building details from project documents. I checked the values in Excel, resolved duplicates and tracked missing documents before reusing the data in annual maintenance contract drafts.</p>
+            <div class="button-row">
+              <a class="button" href="AI%20Workflow%20Case%20Study.html#workflow-sample">Try the sample workflow <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="AI%20Workflow%20Case%20Study.html">Read the case study <span aria-hidden="true">→</span></a>
+            </div>
           </div>
           <aside class="ai-output" aria-label="RELAAM document preparation output">
             <div class="console-heading"><span>RELAAM / DOCUMENT WORKFLOW</span><span class="console-status">AI-assisted ETL</span></div>
             <span class="ai-output-number">109<span>AMC contract drafts</span></span>
-            <p>Prepared through a structured extraction, transformation, and review workflow.</p>
+            <p>I prepared these drafts in one batch. A separate program tracker covered 101 buildings.</p>
             <div class="ai-output-list"><span>Reusable building data</span><span>Master tracker</span><span>Missing-document register</span></div>
-            <p class="diagram-note">Draft preparation output · separate from submission or approval</p>
+            <p class="diagram-note">The draft count measures preparation only.</p>
           </aside>
         </div>
         <ol class="workflow-list ai-workflow-list" aria-label="How AI fits into the work">
@@ -241,7 +289,7 @@
         <p class="section-label">04 / About &amp; capabilities</p>
         <div class="about-intro">
           <h2 id="about-heading">I work where software meets the site.</h2>
-          <div><p>My background is computer engineering. My day-to-day work spans gas infrastructure, software, field teams, vendors, and the records that keep an operation accountable.</p><p>I translate technical constraints into workable delivery systems: define the requirements, confirm the interface, and keep the work traceable from installation through reporting.</p></div>
+          <div><p>A reading is only useful if the team can trace it back to the right tank. I work with technicians, vendors and software teams to make that possible, from commissioning a device to checking the record it creates.</p><p>That experience shapes the way I design software. I start with the decision someone needs to make on site and work back to the data they need.</p></div>
         </div>
         <div id="expertise" class="capability-grid">
           <article class="panel"><p class="section-label">Software</p><h3>Operational platforms</h3><p>C# and .NET applications, connected business records, permissions, configurable workflows, and integration with operational teams.</p></article>
@@ -254,22 +302,29 @@
 
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="container">
-        <div class="section-heading"><p class="section-label">05 / Experience</p><h2 id="experience-heading">Software engineering,<br>grounded in delivery.</h2></div>
+        <div class="section-heading"><p class="section-label">05 / Experience</p><h2 id="experience-heading">Engineering experience.</h2></div>
         <ol class="experience-list">
-          <li><div class="experience-date">Dec 2023 — present<br>Abu Dhabi, UAE</div><div><h3>Royal Gas</h3><p class="experience-role">AIoT &amp; Digital Transformation Engineer · current role</p><ul><li>Lead design and execution for operational technology, software, and data workflows across field and office functions.</li><li>Translate site conditions and operational requirements into actionable system and reporting requirements.</li><li>Support digital transformation efforts tied to infrastructure, reporting, and operational visibility.</li></ul></div></li>
-          <li><div class="experience-date">Jan 2023 — Nov 2023<br>Abu Dhabi, UAE</div><div><h3>Royal Gas</h3><p class="experience-role">Control Systems Engineering / IT Support · internship</p><ul><li>Worked on monitoring and control systems, documentation, and operational support for technical teams.</li><li>Helped maintain reliability across connected infrastructure and site-based technical workflows.</li></ul></div></li>
-          <li><div class="experience-date">Aug 2022 — Jan 2023<br>Remote</div><div><h3>Tough Leaf</h3><p class="experience-role">Full-Stack Software Engineer</p><ul><li>Worked on LAMP application frontend and backend features with a focus on reliable delivery and practical implementation.</li></ul></div></li>
+          <li><div class="experience-date">Dec 2023 — present<br>Abu Dhabi, UAE</div><div><h3>Royal Gas</h3><p class="experience-role">AIoT &amp; Digital Transformation Engineer · current role</p><ul><li>Coordinate field teams, consultants and manufacturers on gas infrastructure projects.</li><li>Define device behavior, software interfaces and reporting requirements with engineering teams.</li><li>Rebuilt more than 30 years of operational records into a structured Excel database.</li></ul></div></li>
+          <li><div class="experience-date">Jan 2023 — Nov 2023<br>Abu Dhabi, UAE</div><div><h3>Royal Gas</h3><p class="experience-role">Control Systems Engineering / IT Support · internship</p><ul><li>Assembled and tested LPG control panels and supported site inspections and calibration.</li><li>Assisted with Active Directory and IT infrastructure checks.</li></ul></div></li>
+          <li><div class="experience-date">Aug 2022 — Jan 2023<br>Remote</div><div><h3>Tough Leaf</h3><p class="experience-role">Full-Stack Software Engineer</p><ul><li>Developed PHP, MySQL and JavaScript features for a construction bidding platform, including REST APIs and payment integration.</li></ul></div></li>
         </ol>
       </div>
     </section>
 
     <section class="section" id="credentials" aria-labelledby="credentials-heading">
       <div class="container">
-        <div class="section-heading"><p class="section-label">06 / Education &amp; training</p><h2 id="credentials-heading">An engineering foundation.</h2></div>
+        <div class="section-heading"><p class="section-label">06 / Education &amp; training</p><h2 id="credentials-heading">Education &amp; credentials.</h2></div>
+        <ul class="credential-list">
+          <li><h3>BSc in Computer Engineering</h3><p>Lebanese International University · 2022 · Lebanon</p></li>
+          <li><h3>ISO/IEC 27001:2022 Lead Auditor training</h3><p>TÜV SÜD · Information Security Management Systems</p><a class="text-link" href="uploads/ALI%20FAOUR%20-%20LAC%20-%20ISMS%2027001.2022%20-%20IRCA.pdf">View certificate <span aria-hidden="true">↗</span></a></li>
+          <li><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services · Foundational certification</p></li>
+          <li><h3>ADNOC Work Management System</h3><p>WMS training</p></li>
+          <li><h3>ADNOC Life Saving Rules</h3><p>LSR training</p></li>
+        </ul>
         <div class="credential-providers" aria-labelledby="providers-heading">
           <div class="provider-heading">
             <p id="providers-heading">Training &amp; certification providers</p>
-            <a class="text-link" href="Ali_Faour_Resume.html">View updated CV &amp; credentials <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="Ali_Faour_Resume.html">View CV &amp; credentials <span aria-hidden="true">↗</span></a>
           </div>
           <ul class="provider-list" role="list">
             <li>Amazon Web Services</li>
@@ -284,13 +339,6 @@
             <li>Simplilearn</li>
           </ul>
         </div>
-        <ul class="credential-list">
-          <li><h3>BSc in Computer Engineering</h3><p>Lebanese International University · 2022 · Lebanon</p></li>
-          <li><h3>ISO/IEC 27001:2022 Lead Auditor training</h3><p>TÜV SÜD · Information Security Management Systems</p><a class="text-link" href="uploads/ALI%20FAOUR%20-%20LAC%20-%20ISMS%2027001.2022%20-%20IRCA.pdf">View certificate <span aria-hidden="true">↗</span></a></li>
-          <li><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services · Foundational certification</p></li>
-          <li><h3>ADNOC Work Management System</h3><p>WMS training</p></li>
-          <li><h3>ADNOC Life Saving Rules</h3><p>LSR training</p></li>
-        </ul>
         <div class="more-work">
           <h3>Selected code repositories</h3>
           <div class="grid-3">
